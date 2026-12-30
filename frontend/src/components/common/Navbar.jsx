@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import Icon from './Icon'
 
 const links = [
@@ -15,7 +16,7 @@ export default function Navbar() {
   return (
     <header className="site-header">
       <nav className="navbar container" aria-label="Main navigation">
-        <a className="brand" href="#home" onClick={() => setMenuOpen(false)}>
+        <Link className="brand" to="/" onClick={() => setMenuOpen(false)}>
           <span className="brand-mark">
             <Icon name="leaf" size={22} />
           </span>
@@ -23,7 +24,7 @@ export default function Navbar() {
             Kisan<span className="brand-accent">Slot</span>
             <small>SMART MANDI MANAGEMENT</small>
           </span>
-        </a>
+        </Link>
 
         <button
           className="mobile-menu-toggle"
@@ -42,13 +43,13 @@ export default function Navbar() {
             ))}
           </div>
 
-          <a
+          <Link
             className="button button-outline nav-login"
-            href="#portal-access"
+            to="/login"
             onClick={() => setMenuOpen(false)}
           >
             Portal Login <Icon name="arrow" size={16} />
-          </a>
+          </Link>
         </div>
       </nav>
     </header>
